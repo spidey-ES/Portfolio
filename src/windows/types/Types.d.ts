@@ -1,13 +1,31 @@
-/// <reference types="vite/client" />
 import type { ReactNode } from 'react';
+import type { AppId } from '../../data/portfolioData';
+
 export interface folders {
-  id: number;
+  id: AppId;
   title: string;
   icon: string;
   component: ReactNode;
 }
-export interface taskbarItemsList {
-  id: number;
+
+export interface WindowPosition {
+  x: number;
+  y: number;
+}
+
+export interface WindowSize {
+  width: number;
+  height: number;
+}
+
+export interface WindowInstanceState {
+  id: AppId;
+  title: string;
   icon: string;
-  component: ReactNode;
+  isOpen: boolean;
+  isMinimized: boolean;
+  isMaximized: boolean;
+  zIndex: number;
+  position: WindowPosition;
+  size: WindowSize;
 }

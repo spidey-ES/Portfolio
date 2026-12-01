@@ -1,6 +1,7 @@
 'use client';
 
-import { ElementType, useEffect, useRef, useState, createElement } from 'react';
+import type { ElementType } from 'react';
+import { useEffect, useRef, useState, createElement } from 'react';
 import { gsap } from 'gsap';
 
 interface TextTypeProps {
@@ -55,12 +56,6 @@ const TextType = ({
 
   const textArray = Array.isArray(text) ? text : [text];
 
-  const getRandomSpeed = () => {
-    if (!variableSpeed) return typingSpeed;
-    const { min, max } = variableSpeed;
-    return Math.random() * (max - min) + min;
-  };
-
   const getCurrentTextColor = () => {
     if (textColors.length === 0) return '#ffffff';
     return textColors[currentTextIndex % textColors.length];
@@ -100,7 +95,7 @@ const TextType = ({
   useEffect(() => {
     if (!isVisible) return;
 
-    let timeout: NodeJS.Timeout;
+    let timeout: ReturnType<typeof setTimeout>;
 
     const currentText = textArray[currentTextIndex];
     const processedText = reverseMode
@@ -136,7 +131,10 @@ const TextType = ({
               );
               setCurrentCharIndex((prev) => prev + 1);
             },
-            variableSpeed ? getRandomSpeed() : typingSpeed
+            variableSpeed
+              ? Math.random() * (variableSpeed.max - variableSpeed.min) +
+                  variableSpeed.min
+              : typingSpeed
           );
         } else if (textArray.length > 1) {
           timeout = setTimeout(() => {
